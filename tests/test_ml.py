@@ -55,3 +55,9 @@ def test_scaler_fits_training_rows_only():
     assert list(scaler.mean_) == pytest.approx(
         __import__("numpy").array(X_train).mean(axis=0)
     )
+    
+def test_confusion_counts():
+    y_true = [1, 0, 1, 1, 0, 0, 1, 0]
+    y_pred = [1, 0, 0, 1, 1, 0, 0, 0]
+
+    assert ml_utils.confusion_counts(y_true, y_pred) == (3, 1, 2, 2)
