@@ -30,3 +30,11 @@ def test_baseline_model(customers):
     model = train.DummyClassifier(strategy="most_frequent")
     pipe = train.build_pipeline(model).fit(X_train, y_train)
     assert train.evaluate(pipe, X_test, y_test)["accuracy"] == 0.733
+
+def test_encode_labels_ignores_case_and_spaces():
+    assert ml_utils.encode_labels(["Yes", " no ", "YES", "No"]) == [1, 0, 1, 0]
+
+
+def test_encode_labels_rejects_unknown_value():
+    with pytest.raises(KeyError):
+        ml_utils.encode_labels(["maybe"])
