@@ -48,15 +48,20 @@ def confusion_counts(y_true, y_pred):
 
 
 def precision_recall(y_true, y_pred):
-    """precision = TP / (TP + FP), recall = TP / (TP + FN). Use 0.0 when the bottom is 0."""
+    """Return precision and recall. Use 0.0 when the denominator is zero."""
     tn, fp, fn, tp = confusion_counts(y_true, y_pred)
-    precision = tp / (tp + fp)
-    recall = tp / (tp + fn)
+
+    precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+    recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+
     return round(precision, 3), round(recall, 3)
 
 
 def f1(precision, recall):
-    """F1 = the harmonic mean of precision and recall. 0.0 when both are 0."""
+    """Calculate F1 score using the harmonic mean."""
     if precision + recall == 0:
         return 0.0
-    return round((precision + recall) / 2, 3)
+
+    return round(
+        (2 * precision * recall) / (precision + recall), 3
+    )

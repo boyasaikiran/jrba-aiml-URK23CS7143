@@ -61,3 +61,39 @@ def test_confusion_counts():
     y_pred = [1, 0, 0, 1, 1, 0, 0, 0]
 
     assert ml_utils.confusion_counts(y_true, y_pred) == (3, 1, 2, 2)
+    
+def test_precision_recall():
+    y_true = [1, 0, 1, 1, 0, 0, 1, 0]
+    y_pred = [1, 0, 0, 1, 1, 0, 0, 0]
+
+    precision, recall = ml_utils.precision_recall(y_true, y_pred)
+
+    assert precision == pytest.approx(0.667, abs=0.001)
+    assert recall == pytest.approx(0.5)
+
+
+def test_precision_recall_zero_division():
+    y_true = [1, 1, 0]
+    y_pred = [0, 0, 0]
+
+    assert ml_utils.precision_recall(y_true, y_pred) == (0.0, 0.0)
+    
+def test_f1_score():
+    assert ml_utils.f1(1.0, 0.5) == 0.667
+    assert ml_utils.f1(0.667, 0.5) == 0.572
+
+
+def test_f1_zero_values():
+    assert ml_utils.f1(0.0, 0.0) == 0.0
+
+
+def test_threshold_multiple_probabilities():
+    assert ml_utils.apply_threshold([0.2, 0.5, 0.71]) == [0, 1, 1]
+
+
+def test_clean_text_collapses_whitespace():
+    assert tickets.clean_text("  INTERNET   NOT   WORKING  ") == "internet not working"
+
+
+def test_confusion_counts_all_correct_predictions():
+    assert ml_utils.confusion_counts([0, 0, 1, 1], [0, 0, 1, 1]) == (2, 0, 0, 2)
